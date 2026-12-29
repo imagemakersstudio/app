@@ -71,6 +71,8 @@ function matchRoute(hash) {
 }
 
 // ---------- Πλοήγηση ----------
+/** Χρώμα του τετραγώνου εικονιδίου στο μενού (όπως στις Ρυθμίσεις του iPhone) */
+const NAV_COLORS = { home: '#007aff', calendar: '#ff3b30', handshake: '#ff9500', events: '#ff9500', flow: '#af52de', wallet: '#34c759', table: '#30b0c7', film: '#5856d6', message: '#34c759', bell: '#ff3b30', shield: '#8e8e93', settings: '#8e8e93', help: '#007aff' };
 function navItems() {
   const admin = isAdmin();
   const items = [
@@ -157,11 +159,18 @@ function renderNav() {
     return cur === h;
   };
   const nav = $('#nav');
-  if (nav) nav.innerHTML = navItems().map((it) => {
-    if (it.sec) return `<div class="nav-section">${esc(it.sec)}</div>`;
-    const n = it.count ? it.count() : 0;
-    return `<a href="${it.h}" class="${isActive(it.h) ? 'active' : ''}" title="${esc(it.t)}">${icon(it.i)}<span>${esc(it.t)}</span>${n ? `<b class="count">${n > 99 ? '99+' : n}</b><i class="dot-count"></i>` : ''}</a>`;
-  }).join('');
+  if (nav) {
+    // ενότητες ως «ομάδες» με στρογγυλεμένο πλαίσιο, όπως οι Ρυθμίσεις του iPhone
+    let html = '', open = false;
+    navItems().forEach((it) => {
+      if (it.sec) { if (open) html += '</div>'; html += `<div class="nav-section">${esc(it.sec)}</div><div class="nav-group">`; open = true; return; }
+      if (!open) { html += '<div class="nav-group">'; open = true; }
+      const n = it.count ? it.count() : 0;
+      html += `<a href="${it.h}" class="${isActive(it.h) ? 'active' : ''}" title="${esc(it.t)}"><span class="nav-ic" style="--ic:${NAV_COLORS[it.i] || '#8e8e93'}">${icon(it.i)}</span><span>${esc(it.t)}</span>${n ? `<b class="count">${n > 99 ? '99+' : n}</b><i class="dot-count"></i>` : ''}</a>`;
+    });
+    if (open) html += '</div>';
+    nav.innerHTML = html;
+  }
   const tb = $('#tabbar');
   if (tb) tb.innerHTML = tabItems().map((it) => {
     const n = it.count ? it.count() : 0;

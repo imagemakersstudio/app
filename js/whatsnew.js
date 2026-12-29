@@ -9,6 +9,20 @@ import { pageHead } from './layout.js';
 
 export const RELEASES = [
   {
+    v: '1.22.0', date: '29/12/2026',
+    items: [
+      ['🍏', 'Νέα εμφάνιση σε στυλ iPhone: το μενού έχει χρωματιστά εικονίδια σε ομάδες, όπως οι Ρυθμίσεις του iPhone.', 'New iPhone-style look: the menu has colored icons in groups, like iPhone Settings.'],
+      ['📱', 'Οι σελίδες είναι πιο καθαρές: τίτλοι ενοτήτων πάνω από τα λευκά πλαίσια, χωρίς σκιές, πιο απαλά κουμπιά.', 'Cleaner pages: section titles above white blocks, no shadows, softer buttons.'],
+      ['📞', 'Στην εκδήλωση από κινητό, τα κουμπιά Κλήση / SMS / Email / Ημερολόγιο είναι πλέον ίσα τετράγωνα και τα ποσά δεν κόβονται.', 'On mobile event pages, Call / SMS / Email / Calendar are now equal tiles and amounts are no longer cut off.'],
+    ],
+  },
+  {
+    v: '1.21.3', date: '29/12/2026',
+    items: [
+      ['🔎', 'Φύλλα & Dimitris: η αναζήτηση σβήνει και αλλάζει κανονικά, και τα «Όλα / Εκκρεμή / SOS» και τα φίλτρα στηλών δεν «γυρίζουν πίσω» όταν γράφετε.', 'Sheets & Dimitris: search clears and changes normally, and “All / Pending / SOS” and column filters no longer jump back while typing.'],
+    ],
+  },
+  {
     v: '1.21.2', date: '29/12/2026',
     items: [
       ['🕕', 'Ηλεκτρονική προσφορά γάμου (κινητό): ο πελάτης μπορεί πλέον να γράψει την ώρα μυστηρίου και δεξίωσης. Το πληκτρολόγιο αριθμών του iPhone δεν έχει «:», οπότε η άνω-κάτω τελεία μπαίνει μόνη της (1800 → 18:00, 930 → 09:30).', 'Online wedding offer (phone): clients can now enter the ceremony and reception time. The iPhone number pad has no “:”, so it is added automatically (1800 → 18:00, 930 → 09:30).'],
