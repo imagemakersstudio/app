@@ -9,6 +9,12 @@ import { pageHead } from './layout.js';
 
 export const RELEASES = [
   {
+    v: '1.21.3', date: '29/12/2026',
+    items: [
+      ['🔎', 'Φύλλα & Dimitris: η αναζήτηση σβήνει και αλλάζει κανονικά, και τα «Όλα / Εκκρεμή / SOS» και τα φίλτρα στηλών δεν «γυρίζουν πίσω» όταν γράφετε.', 'Sheets & Dimitris: search clears and changes normally, and “All / Pending / SOS” and column filters no longer jump back while typing.'],
+    ],
+  },
+  {
     v: '1.21.2', date: '29/12/2026',
     items: [
       ['🕕', 'Ηλεκτρονική προσφορά γάμου (κινητό): ο πελάτης μπορεί πλέον να γράψει την ώρα μυστηρίου και δεξίωσης. Το πληκτρολόγιο αριθμών του iPhone δεν έχει «:», οπότε η άνω-κάτω τελεία μπαίνει μόνη της (1800 → 18:00, 930 → 09:30).', 'Online wedding offer (phone): clients can now enter the ceremony and reception time. The iPhone number pad has no “:”, so it is added automatically (1800 → 18:00, 930 → 09:30).'],
