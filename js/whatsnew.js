@@ -9,6 +9,13 @@ import { pageHead } from './layout.js';
 
 export const RELEASES = [
   {
+    v: '1.21.2', date: '29/12/2026',
+    items: [
+      ['🕕', 'Ηλεκτρονική προσφορά γάμου (κινητό): ο πελάτης μπορεί πλέον να γράψει την ώρα μυστηρίου και δεξίωσης. Το πληκτρολόγιο αριθμών του iPhone δεν έχει «:», οπότε η άνω-κάτω τελεία μπαίνει μόνη της (1800 → 18:00, 930 → 09:30).', 'Online wedding offer (phone): clients can now enter the ceremony and reception time. The iPhone number pad has no “:”, so it is added automatically (1800 → 18:00, 930 → 09:30).'],
+      ['📞', 'Στις ηλεκτρονικές προσφορές, το τηλέφωνο, το email και η διεύθυνση του studio πατιούνται (κλήση, νέο email, χάρτης).', 'In the online offers, the studio phone, email and address are tappable (call, new email, map).'],
+    ],
+  },
+  {
     v: '1.21.1', date: '20/11/2026',
     items: [
       ['🔽', 'Dimitris workflow: τα φίλτρα (Όλα / Εκκρεμή / SOS, αναζήτηση, φίλτρα στηλών) μένουν όπως τα αφήσατε, ακόμα κι αν αλλάξετε σελίδα ή κλείσετε την εφαρμογή, μέχρι να τα καθαρίσετε εσείς.', 'Dimitris workflow: filters (All / Pending / SOS, search, column filters) stay as you left them, even if you change page or close the app, until you clear them.', 'admin'],

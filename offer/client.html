@@ -1012,7 +1012,8 @@
       .p-selection-card p { margin: 0; color: var(--muted); font-size: 7.7pt; }
       .p-selection-summary { margin-top: 8mm; padding: 5mm; background: var(--ivory); border-radius: 3mm; font-size: 8.5pt; }
     }
-  </style>
+    .pv-contact a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(232,222,212,.25); }
+</style>
   <style>
     body.embedded #resetTop { display: none; }
     body.embedded .app-header { position: static; }
@@ -1083,9 +1084,9 @@
           <label>Κινητό 2<input data-mirror="phone2" type="tel" maxlength="24" autocomplete="tel" inputmode="tel" placeholder="69XXXXXXXX" pattern="[0-9+\(\) .\-]{8,24}"></label>
           <label>Email<input data-mirror="offerEmail" type="email" maxlength="160" autocomplete="email" inputmode="email" placeholder="π.χ. maria@gmail.com" required></label>
           <label>Εκκλησία<input data-mirror="church" type="text" maxlength="120" placeholder="Όνομα και περιοχή" required></label>
-          <label>Ώρα μυστηρίου<input id="cmChurchTime" type="text" inputmode="numeric" maxlength="5" placeholder="π.χ. 18:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Ώρα σε μορφή ΩΩ:ΛΛ, π.χ. 18:00"></label>
+          <label>Ώρα μυστηρίου<input id="cmChurchTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" data-time placeholder="π.χ. 18:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Ώρα σε μορφή ΩΩ:ΛΛ, π.χ. 18:00"></label>
           <label>Χώρος δεξίωσης<input data-mirror="reception" type="text" maxlength="120" placeholder="Όνομα και περιοχή" required></label>
-          <label>Ώρα δεξίωσης<input id="cmReceptionTime" type="text" inputmode="numeric" maxlength="5" placeholder="π.χ. 21:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Ώρα σε μορφή ΩΩ:ΛΛ, π.χ. 21:00"></label>
+          <label>Ώρα δεξίωσης<input id="cmReceptionTime" type="text" inputmode="numeric" maxlength="5" autocomplete="off" data-time placeholder="π.χ. 21:00" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Ώρα σε μορφή ΩΩ:ΛΛ, π.χ. 21:00"></label>
         </div>
         <label class="cm-consent"><input id="privacyConsent" type="checkbox"><span>Διάβασα την <a href="../legal.html#privacy" target="_blank" rel="noopener">ενημέρωση για τα προσωπικά δεδομένα</a> και ζητώ να μου σταλεί προσφορά.</span></label>
       </form>
@@ -1598,7 +1599,7 @@
         <div class="pv-spot" aria-hidden="true"></div>
         <div class="pv-wrap">
           <h2 class="pv-h pv-thanks2" aria-label="Σας ευχαριστούμε."><b class="pv-w"><span style="--d:1">Σ</span><span style="--d:2">α</span><span style="--d:3">ς</span></b> <b class="pv-w"><span style="--d:5">ε</span><span style="--d:1">υ</span><span style="--d:2">χ</span><span style="--d:3">α</span><span style="--d:4">ρ</span><span style="--d:5">ι</span><span style="--d:1">σ</span><span style="--d:2">τ</span><span style="--d:3">ο</span><span style="--d:4">ύ</span><span style="--d:5">μ</span><span style="--d:1">ε</span><span style="--d:2">.</span></b></h2>
-          <div class="pv-contact" data-r style="--i:2"><span>2410 550361</span><span>digital.imagemakers@gmail.com</span><span>imagemakers.gr</span><span>28ης Οκτωβρίου 40</span></div>
+          <div class="pv-contact" data-r style="--i:2"><span><a href="tel:+302410550361">2410 550361</a></span><span><a href="mailto:digital.imagemakers@gmail.com">digital.imagemakers@gmail.com</a></span><span><a href="https://imagemakers.gr" target="_blank" rel="noopener">imagemakers.gr</a></span><span><a href="https://maps.google.com/?q=28%CE%B7%CF%82+%CE%9F%CE%BA%CF%84%CF%89%CE%B2%CF%81%CE%AF%CE%BF%CF%85+40+%CE%9B%CE%AC%CF%81%CE%B9%CF%83%CE%B1" target="_blank" rel="noopener">28ης Οκτωβρίου 40</a></span></div>
         </div>
       </section>
     </div>
@@ -2758,8 +2759,8 @@
       } else {
         r = await post('/rest/v1/offer_requests', {
           partner1: s.partner1, partner2: s.partner2, phone1: s.phone1, phone2: s.phone2, email: s.email,
-          wedding_date: s.eventDate || null, church: s.church, church_time: $('#cmChurchTime').value.trim(),
-          reception: s.reception, reception_time: $('#cmReceptionTime').value.trim(), client_total: s.total,
+          wedding_date: s.eventDate || null, church: s.church, church_time: normTimeV($('#cmChurchTime').value),
+          reception: s.reception, reception_time: normTimeV($('#cmReceptionTime').value), client_total: s.total,
           selections: selections()
         }, { Prefer: 'return=minimal' });
       }
@@ -2791,5 +2792,27 @@
 })();
 
   </script>
+<script>
+  // Ώρα πάντα 24ωρη (ΩΩ:ΛΛ) σε όλα τα κινητά. Το πληκτρολόγιο αριθμών του iPhone δεν έχει «:»,
+  // οπότε η άνω-κάτω τελεία μπαίνει μόνη της (π.χ. 1800 → 18:00, 930 → 09:30).
+  function normTimeV(v) {
+    var t = String(v || '').trim().replace(/[:.,]$/, ''); if (!t) return '';
+    var m = t.match(/^(\d{1,2})\s*[:.,\s]\s*(\d{1,2})$/), h, mi;
+    if (m) { h = +m[1]; mi = +m[2]; } else if (/^\d{1,4}$/.test(t)) { if (t.length <= 2) { h = +t; mi = 0; } else { h = +t.slice(0, t.length - 2); mi = +t.slice(-2); } } else return t;
+    if (h > 23 || mi > 59) return t;
+    return (h < 10 ? '0' : '') + h + ':' + (mi < 10 ? '0' : '') + mi;
+  }
+  (function () {
+    document.querySelectorAll('input[data-time]').forEach(function (i) {
+      i.addEventListener('input', function (e) {
+        var d = i.value.replace(/[.,\s]/g, ':').replace(/[^\d:]/g, '');
+        if (e.inputType && e.inputType.indexOf('delete') === 0) { i.value = d; return; }
+        i.value = (/^\d{3,4}$/.test(d) ? ('0' + d.slice(0, d.length - 2)).slice(-2) + ':' + d.slice(-2) : (/^\d{2}$/.test(d) && +d <= 23 ? d + ':' : d)).slice(0, 5);
+        i.setCustomValidity('');
+      });
+      i.addEventListener('blur', function () { var n = normTimeV(i.value); if (n !== i.value) { i.value = n; i.dispatchEvent(new Event('input', { bubbles: true })); } });
+    });
+  })();
+</script>
 </body>
 </html>
