@@ -105,7 +105,7 @@ export function renderEventDetail(root, { id }) {
       ${phone ? `<a class="qa" href="${telUrl(phone)}">${icon('phone')}<span>${esc(L('Κλήση', 'Call'))}</span></a>${admin ? `<a class="qa" href="${smsUrl(phone)}">${icon('sms')}<span>SMS</span></a>` : ''}` : ''}
       ${email && admin ? `<a class="qa" href="${mailUrl(email)}">${icon('mail')}<span>Email</span></a>` : ''}
       ${geoUrl(e.church_geo) ? `<a class="qa" href="${esc(geoUrl(e.church_geo))}" target="_blank" rel="noopener">${icon('map')}<span>${esc(L('Χάρτης', 'Map'))}</span></a>` : ''}
-      <button class="qa" data-act="ics">${icon('calendar')}<span>${esc(L('Στο ημερολόγιο του κινητού', 'Add to phone calendar'))}</span></button>
+      <button class="qa" data-act="ics" title="${esc(L('Προσθήκη στο ημερολόγιο του κινητού', 'Add to phone calendar'))}">${icon('calendar')}<span>${esc(L('Ημερολόγιο', 'Calendar'))}</span></button>
     </div>
   </div>`;
 
